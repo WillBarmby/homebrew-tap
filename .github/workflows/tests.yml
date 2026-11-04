@@ -24,4 +24,5 @@ jobs:
       - name: Test formula
         run: brew test WillBarmby/tap/tranpro
       - name: Check packaged dependencies
-        run: "$(brew --prefix tranpro)/libexec/bin/python" -m pip check
+        run: |
+          "$(brew --prefix tranpro)/libexec/bin/python" -m pip check
