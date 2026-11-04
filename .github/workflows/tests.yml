@@ -1,0 +1,27 @@
+name: Homebrew formula
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  formula:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tap checked-out revision
+        run: brew tap WillBarmby/tap "$GITHUB_WORKSPACE"
+      - name: Trust personal tap
+        run: brew trust WillBarmby/tap
+      - name: Audit formula
+        run: brew audit --strict WillBarmby/tap/tranpro
+      - name: Install formula
+        run: brew install --build-from-source WillBarmby/tap/tranpro
+      - name: Test formula
+        run: brew test WillBarmby/tap/tranpro
+      - name: Check packaged dependencies
+        run: "$(brew --prefix tranpro)/libexec/bin/python" -m pip check
