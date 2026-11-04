@@ -3,8 +3,8 @@ class Tranpro < Formula
 
   desc "Local-first transcript library and transcription CLI"
   homepage "https://github.com/WillBarmby/transcriber"
-  url "https://github.com/WillBarmby/transcriber/releases/download/v0.2.0a1/tranpro-0.2.0a1-macos-arm64-py313-wheelhouse.zip"
-  sha256 "049f62a1461bc1d8502ac739b014ac9878b3d069e8d8d8bb30c4f0c706733842"
+  url "https://github.com/WillBarmby/transcriber/releases/download/v0.2.0a1/tranpro-0.2.0a1-macos14-arm64-py313-wheelhouse.zip"
+  sha256 "42213c3300a870e11cfe4f65834d3d4f0610f1346284aaef134cda4d6edbb169"
   license "MIT"
 
   depends_on arch: :arm64
