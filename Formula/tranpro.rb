@@ -9,8 +9,8 @@ class Tranpro < Formula
   revision 1
 
   depends_on arch: :arm64
-  depends_on :macos
   depends_on "ffmpeg"
+  depends_on :macos
   depends_on "python@3.13"
 
   def install
